@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ff">
+  <meta name="description" content="A simple, colourful marks calculator for students. Add five subject marks and see your total, percentage, grade and result.">
+  <title>BrightPath — Student Marks Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="BrightPath home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 23.5 13 17l4 3.5L25 11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 11H25v5.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>brightpath<span class="brand-period">.</span></span>
+      </a>
+      <span class="topbar-note"><span class="note-dot"></span> Your progress, made clear</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-icon">✦</span> STUDENT TOOLKIT</span>
+        <h1 id="page-title">Every mark tells<br class="desktop-break"> a <span>bright story.</span></h1>
+        <p>Enter your subject marks and get a clear picture of how you did. You’ve got this.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-sun"></div>
+        <div class="art-card"><span class="art-card-star">✦</span><span class="art-card-number">A+</span><span class="art-card-label">LOOK AT YOU GO!</span><svg viewBox="0 0 128 35" fill="none"><path d="M2 29c15-2 17-19 30-17s12 14 26 10S75 4 88 9s17 15 38-6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="126" cy="3" r="3" fill="currentColor"/></svg></div>
+        <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span><span class="art-orbit"></span>
+      </div>
+    </section>
+
+    <section class="calculator-layout" id="main" aria-label="Marks calculator">
+      <form class="calculator-card" id="marks-form" novalidate>
+        <div class="section-heading">
+          <div><span class="step-label">LET’S GET STARTED</span><h2>Your details</h2></div>
+          <span class="step-count">01 <span>/ 02</span></span>
+        </div>
+
+        <div class="student-fields">
+          <label class="field"><span>Student name</span><input id="student-name" name="studentName" type="text" placeholder="e.g. Alex Morgan" autocomplete="name" required maxlength="60"></label>
+          <label class="field"><span>Class / grade</span><input id="student-class" name="studentClass" type="text" placeholder="e.g. Class 8" required maxlength="30"></label>
+        </div>
+
+        <div class="section-heading subjects-heading">
+          <div><span class="step-label">FIVE SUBJECTS · 100 MARKS EACH</span><h2>Your marks</h2></div>
+          <span class="total-possible">Total possible <strong>500</strong></span>
+        </div>
+
+        <div class="subject-list">
+          <label class="subject-row" for="english"><span class="subject-icon english-icon">En</span><span class="subject-name">English</span><span class="mark-input-wrap"><input id="english" name="english" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="—" required aria-describedby="marks-hint"><span>/ 100</span></span></label>
+          <label class="subject-row" for="mathematics"><span class="subject-icon maths-icon">∑</span><span class="subject-name">Mathematics</span><span class="mark-input-wrap"><input id="mathematics" name="mathematics" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="—" required aria-describedby="marks-hint"><span>/ 100</span></span></label>
+          <label class="subject-row" for="science"><span class="subject-icon science-icon">✳</span><span class="subject-name">Science</span><span class="mark-input-wrap"><input id="science" name="science" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="—" required aria-describedby="marks-hint"><span>/ 100</span></span></label>
+          <label class="subject-row" for="social-studies"><span class="subject-icon social-icon">◎</span><span class="subject-name">Social Studies</span><span class="mark-input-wrap"><input id="social-studies" name="socialStudies" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="—" required aria-describedby="marks-hint"><span>/ 100</span></span></label>
+          <label class="subject-row" for="computer"><span class="subject-icon computer-icon">⌘</span><span class="subject-name">Computer</span><span class="mark-input-wrap"><input id="computer" name="computer" type="number" min="0" max="100" step="0.01" inputmode="decimal" placeholder="—" required aria-describedby="marks-hint"><span>/ 100</span></span></label>
+        </div>
+        <p class="form-hint" id="marks-hint">Enter a mark from 0 to 100 for every subject.</p>
+        <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+        <div class="form-actions"><button class="calculate-button" type="submit"><span>Calculate my result</span><span class="button-arrow" aria-hidden="true">↗</span></button><button class="reset-button" id="reset-button" type="reset">Start over</button></div>
+      </form>
+
+      <aside class="result-card" id="result-card" aria-labelledby="result-title" aria-live="polite">
+        <div class="result-top"><span class="result-kicker"><span class="result-live-dot"></span> YOUR RESULT</span><span class="result-sparkle" aria-hidden="true">✦</span></div>
+        <div class="empty-result" id="empty-result"><div class="result-illustration" aria-hidden="true"><span class="illustration-sun"></span><div class="illustration-paper"><span class="paper-line line-long"></span><span class="paper-line line-short"></span><span class="paper-badge">?</span><span class="paper-line line-mid"></span></div><span class="illustration-star">✦</span></div><h2 id="result-title">Your moment is coming.</h2><p>Fill in your marks and tap calculate. Your results will show up right here.</p><div class="result-footnote"><span>✎</span> Five subjects, one clear result</div></div>
+        <div class="calculated-result" id="calculated-result" hidden>
+          <p class="student-greeting" id="student-greeting"></p>
+          <div class="grade-display"><span class="grade-label">YOUR GRADE</span><span class="grade-value" id="grade-value">—</span></div>
+          <div class="status-chip" id="status-chip"><span class="status-dot"></span><span id="status-value">—</span></div>
+          <div class="score-stats"><div class="score-stat"><span class="stat-label">TOTAL SCORE</span><strong><span id="total-value">0</span><small> / 500</small></strong></div><div class="score-stat"><span class="stat-label">PERCENTAGE</span><strong><span id="percentage-value">0</span><small>%</small></strong></div></div>
+          <div class="progress-track" role="progressbar" aria-label="Overall percentage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track"><span id="progress-bar"></span></div>
+          <p class="result-message" id="result-message"></p>
+          <p class="class-caption" id="class-caption"></p>
+        </div>
+        <div class="grade-legend"><span><i class="legend-dot legend-pass"></i>Pass: 40% and above</span><span><i class="legend-dot legend-fail"></i>Fail: below 40%</span></div>
+      </aside>
+    </section>
+    <footer class="footer"><span>Made for learners, with a little extra brightness <span class="footer-heart">♥</span></span><span>Results are calculated from your five subject marks.</span></footer>
+  </main>
+</body>
+</html>
